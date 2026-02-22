@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina Home | Smart Dashboard</title>
+    <meta name="description" content="Premium smart home management dashboard with multi-modal interaction.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="app" class="dashboard-container">
+        <!-- Sidebar -->
+        <nav class="sidebar glass" aria-label="Main Navigation">
+            <div class="logo">
+                <div class="logo-icon glass">L</div>
+                <h1>Lumina</h1>
+            </div>
+            <ul class="nav-links">
+                <li><button class="nav-item active" id="btn-home" title="Home (Ctrl+H)">Home</button></li>
+                <li><button class="nav-item" id="btn-stats" title="Stats (Ctrl+T)">Stats</button></li>
+                <li><button class="nav-item" id="btn-settings" title="Settings (Ctrl+S)">Settings</button></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="content-area">
+            <header class="top-bar">
+                <div class="search-box glass-pill">
+                    <input type="text" id="voice-input-display" placeholder="Say 'Turn on lights'..." readonly>
+                    <button id="btn-voice" class="voice-btn" aria-label="Voice Command Interface">🎤</button>
+                </div>
+                <div class="user-profile">
+                    <span class="user-name">Welcome Back, Mohamed</span>
+                    <div class="avatar glass">M</div>
+                </div>
+            </header>
+
+            <section id="home-section" class="content-section">
+                <div class="section-header">
+                    <h2>Dashboard Overview</h2>
+                    <p class="subtitle">Quick control for your smart home devices</p>
+                </div>
+
+                <div class="device-grid">
+                    <!-- Light Card -->
+                    <div class="device-card glass" id="card-lights" tabindex="0">
+                        <div class="card-header">
+                            <span class="icon">💡</span>
+                            <span class="status-indicator on" id="status-lights">ON</span>
+                        </div>
+                        <h3>Living Room Lights</h3>
+                        <p>Dimmable Warm Light</p>
+                        <button class="toggle-btn" id="toggle-lights">Toggle</button>
+                    </div>
+
+                    <!-- Temperature Card -->
+                    <div class="device-card glass" id="card-temp" tabindex="0">
+                        <div class="card-header">
+                            <span class="icon">🌡️</span>
+                            <span class="status-indicator">22°C</span>
+                        </div>
+                        <h3>Climate Control</h3>
+                        <p>Air Purifier Active</p>
+                        <div class="temp-controls">
+                            <button id="temp-down">-</button>
+                            <button id="temp-up">+</button>
+                        </div>
+                    </div>
+
+                    <!-- Security Card -->
+                    <div class="device-card glass" id="card-security" tabindex="0">
+                        <div class="card-header">
+                            <span class="icon">🔒</span>
+                            <span class="status-indicator on" id="status-security">ARMED</span>
+                        </div>
+                        <h3>Home Security</h3>
+                        <p>All doors locked</p>
+                        <button class="toggle-btn" id="toggle-security">Manage</button>
+                    </div>
+
+                    <!-- Entertainment Card -->
+                    <div class="device-card glass" id="card-tv" tabindex="0">
+                        <div class="card-header">
+                            <span class="icon">📺</span>
+                            <span class="status-indicator off" id="status-tv">OFF</span>
+                        </div>
+                        <h3>Smart TV</h3>
+                        <p>Netflix Standby</p>
+                        <button class="toggle-btn" id="toggle-tv">Power</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Stats Section -->
+            <section id="stats-section" class="content-section hide">
+                <div class="section-header">
+                    <h2>Energy & Usage Stats</h2>
+                    <p class="subtitle">Detailed insights into your home's performance</p>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-card glass">
+                        <h3>Daily Energy Usage</h3>
+                        <div class="chart-mockup">
+                            <div class="bar" style="height: 40%"></div>
+                            <div class="bar" style="height: 60%"></div>
+                            <div class="bar" style="height: 80%"></div>
+                            <div class="bar" style="height: 50%"></div>
+                            <div class="bar" style="height: 90%"></div>
+                            <div class="bar" style="height: 70%"></div>
+                        </div>
+                        <p class="stat-value">12.4 kWh</p>
+                    </div>
+                    <div class="stat-card glass">
+                        <h3>Active Time</h3>
+                        <p class="stat-value">18.5 Hours</p>
+                        <p class="subtitle">Peak usage at 7:00 PM</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings-section" class="content-section hide">
+                <div class="section-header">
+                    <h2>System Settings</h2>
+                    <p class="subtitle">Customize your dashboard experience</p>
+                </div>
+                <div class="settings-list glass">
+                    <div class="settings-row">
+                        <div class="settings-info">
+                            <h3>Dark Mode</h3>
+                            <p>Enable high-contrast dark theme</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="settings-row">
+                        <div class="settings-info">
+                            <h3>Voice Control</h3>
+                            <p>Enable always-on voice recognition</p>
+                        </div>
+                        <label class="switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    <div class="settings-row">
+                        <button class="toggle-btn danger">Logout</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Feedback Area -->
+            <div id="command-feedback" class="feedback-toast glass hide">
+                Command Received: <span id="feedback-text"></span>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
